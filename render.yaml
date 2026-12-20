@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: instagroup-panel
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --worker-class gthread --workers 1 --threads 8 --timeout 120 --bind 0.0.0.0:$PORT "app:app"
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: PANEL_PASSWORD
+        sync: false
+      - key: SESSION_COOKIE_SECURE
+        value: "1"
+      - key: DATA_DIR
+        value: /var/data
+      - key: MIN_INTERVAL_SECONDS
+        value: "30"
+      - key: DEFAULT_INTERVAL_SECONDS
+        value: "60"
+      - key: MIN_RENAME_DELAY_SECONDS
+        value: "30"
+      - key: DEFAULT_RENAME_DELAY_SECONDS
+        value: "60"
+      - key: MAX_MESSAGES_PER_TASK
+        value: "0"
+      - key: MAX_GROUPS_FETCH
+        value: "50"
+      - key: REQUEST_TIMEOUT_SECONDS
+        value: "30"
+    disk:
+      name: panel-data
+      mountPath: /var/data
+      sizeGB: 1
