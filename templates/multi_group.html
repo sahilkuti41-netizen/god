@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>Multi Group Manager</h2>
+      <p class="card-sub">Configure independent message text, delay, and start/stop controls for every group.</p>
+    </div>
+    <div class="btn-row wrap">
+      <select id="mgAccountSelect" class="inline-select"></select>
+      <label class="checkbox-row compact-check">
+        <input type="checkbox" id="mgIncludeAll" />
+        <span>Include 1-to-1</span>
+      </label>
+      <button type="button" class="btn btn-primary btn-sm" id="mgFetchBtn">Fetch Groups</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="mgStartSelectedBtn">Start Selected</button>
+      <button type="button" class="btn btn-danger btn-sm" id="mgStopSelectedBtn">Stop Selected</button>
+    </div>
+  </div>
+
+  <div id="mgAlert" class="alert hidden"></div>
+
+  <div class="bulk-bar">
+    <label class="checkbox-row compact-check">
+      <input type="checkbox" id="mgSelectAll" />
+      <span>Select All (<strong id="mgSelectedCount">0</strong> selected)</span>
+    </label>
+    <div class="bulk-controls">
+      <input type="text" id="mgApplyMsg" placeholder="Apply message to selected…" />
+      <input type="number" id="mgApplyInterval" min="30" value="60" placeholder="Msg Delay (s)" style="width:105px;" />
+      <input type="number" id="mgApplyMax" min="0" value="0" placeholder="0=∞" style="width:82px;" title="0 = Unlimited (run until stopped)" />
+      <button type="button" class="btn btn-secondary btn-sm" id="mgApplyBtn">Apply to Selected</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table multi-table">
+      <thead>
+        <tr>
+          <th style="width:38px;"></th>
+          <th>Group Name / ID</th>
+          <th>Message</th>
+          <th style="width:110px;">Msg Delay (s)</th>
+          <th style="width:94px;">Max (0=∞)</th>
+          <th style="width:110px;">Status</th>
+          <th style="width:82px;">Sent</th>
+          <th style="width:155px;">Task Controls</th>
+        </tr>
+      </thead>
+      <tbody id="mgGroupsBody">
+        <tr><td colspan="8" class="empty-cell">Click <strong>Fetch Groups</strong> to load available Instagram groups.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card" style="margin-top:18px;">
+  <div class="card-header">
+    <div>
+      <h2>Live Logs Console</h2>
+      <p class="card-sub">Instant WebSocket stream for multi-group tasks and delivery status.</p>
+    </div>
+    <div class="btn-row">
+      <a href="{{ url_for('pages.live_logs') }}" class="btn btn-ghost btn-sm">Full Console</a>
+      <button type="button" class="btn btn-danger btn-sm" id="mgClearLogsBtn">Clear</button>
+    </div>
+  </div>
+  <div class="log-feed compact" id="mgLogConsole" style="height:240px;">
+    <div class="empty-cell">Waiting for live events…</div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/multi_group.js') }}"></script>
+{% endblock %}

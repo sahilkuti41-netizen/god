@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title }} · {{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body data-page="{{ active_page }}">
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">IG</div>
+        <div class="brand-text">
+          <div class="brand-name">{{ app_name }}</div>
+          <div class="brand-sub">Mobile API Panel</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="{{ url_for('pages.dashboard') }}" class="nav-link {% if active_page == 'dashboard' %}active{% endif %}">
+          <span class="nav-dot"></span> Dashboard
+        </a>
+        <a href="{{ url_for('pages.accounts') }}" class="nav-link {% if active_page == 'accounts' %}active{% endif %}">
+          <span class="nav-dot"></span> Accounts
+        </a>
+        <a href="{{ url_for('pages.single_group') }}" class="nav-link {% if active_page == 'single_group' %}active{% endif %}">
+          <span class="nav-dot"></span> Single Group
+        </a>
+        <a href="{{ url_for('pages.multi_group') }}" class="nav-link {% if active_page == 'multi_group' %}active{% endif %}">
+          <span class="nav-dot"></span> Multi Group
+        </a>
+        <a href="{{ url_for('pages.group_renamer') }}" class="nav-link {% if active_page == 'group_renamer' %}active{% endif %}">
+          <span class="nav-dot"></span> Name Changer
+        </a>
+        <a href="{{ url_for('pages.messages') }}" class="nav-link {% if active_page == 'messages' %}active{% endif %}">
+          <span class="nav-dot"></span> Message Config
+        </a>
+        <a href="{{ url_for('pages.live_logs') }}" class="nav-link {% if active_page == 'live_logs' %}active{% endif %}">
+          <span class="nav-dot"></span> Live Logs
+        </a>
+        <a href="{{ url_for('pages.settings') }}" class="nav-link {% if active_page == 'settings' %}active{% endif %}">
+          <span class="nav-dot"></span> Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-account" id="sidebarAccount">
+          <span class="label">Active Account</span>
+          <span class="value" id="sidebarAccountName">
+            {% if active_account %}@{{ active_account.username }}{% else %}None connected{% endif %}
+          </span>
+        </div>
+        {% if panel_auth_enabled %}
+          <a href="{{ url_for('logout_page') }}" class="btn btn-ghost btn-sm btn-block" style="margin-top: 10px;">Sign out</a>
+        {% endif %}
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu">☰</button>
+          <h1 class="page-heading">{{ page_title }}</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="pill pill-muted" id="headerAccountBadge">
+            {% if active_account %}@{{ active_account.username }}{% else %}No Account{% endif %}
+          </span>
+          <span class="pill pill-warn" id="wsStatusPill">
+            <span class="status-dot"></span>
+            <span id="wsStatusText">Connecting…</span>
+          </span>
+          <button class="btn btn-danger btn-sm" id="globalStopAllBtn" type="button">Stop All</button>
+        </div>
+      </header>
+
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" crossorigin="anonymous"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

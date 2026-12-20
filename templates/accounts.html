@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid-2-narrow">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Add Instagram Account</h2>
+        <p class="card-sub">Session ID is validated via Instagrapi Mobile API and stored encrypted.</p>
+      </div>
+    </div>
+
+    <form id="addAccountForm" class="stack" autocomplete="off">
+      <div class="field">
+        <label for="sessionIdInput">Instagram Session ID</label>
+        <textarea id="sessionIdInput" name="session_id" rows="3" placeholder="Paste your sessionid cookie value (never shown in logs)" required spellcheck="false"></textarea>
+        <small class="hint">URL-encoded or raw format accepted. Your session ID is encrypted at rest and never sent back to the browser.</small>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="makeActiveCheckbox" checked />
+        <span>Set as active account after verification</span>
+      </label>
+      <div id="addAccountFeedback" class="alert hidden"></div>
+      <button type="submit" class="btn btn-primary" id="addAccountBtn">Validate & Connect Account</button>
+    </form>
+
+    <div class="info-box" style="margin-top: 18px;">
+      <strong>Account & Email Security Notice</strong>
+      <p>
+        If Instagram shows <em>"Your email may not be secure"</em> or a verification challenge,
+        open the official Instagram app directly, verify and secure your email address (and enable 2FA),
+        then copy a fresh <code>sessionid</code>. This panel intentionally never bypasses Instagram security checks.
+      </p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Connected Accounts</h2>
+        <p class="card-sub">Manage multiple accounts and switch the active session.</p>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="refreshAccountsBtn">Refresh</button>
+    </div>
+    <div id="accountsList" class="stack-sm">
+      <div class="empty-cell">Loading accounts…</div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/accounts.js') }}"></script>
+{% endblock %}

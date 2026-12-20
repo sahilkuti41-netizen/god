@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2>Real-Time WebSocket Logs</h2>
+      <p class="card-sub">Streams delivery confirmations, errors, account events, and task transitions without refreshing.</p>
+    </div>
+    <div class="btn-row wrap">
+      <select id="logLevelFilter" class="inline-select">
+        <option value="">All Levels</option>
+        <option value="INFO">Info</option>
+        <option value="SUCCESS">Success</option>
+        <option value="WARNING">Warning</option>
+        <option value="ERROR">Error</option>
+      </select>
+      <input type="search" id="logSearchInput" class="inline-input" placeholder="Filter text…" />
+      <a href="/api/logs/export" class="btn btn-secondary btn-sm">Export JSON</a>
+      <button type="button" class="btn btn-danger btn-sm" id="clearLogsBtn">Clear Logs</button>
+    </div>
+  </div>
+
+  <div class="log-feed full" id="fullLogFeed">
+    <div class="empty-cell">Waiting for log entries…</div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/live_logs.js') }}"></script>
+{% endblock %}

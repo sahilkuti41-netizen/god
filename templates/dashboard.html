@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Current Account</div>
+    <div class="stat-value" id="dashAccount">
+      {% if active_account %}@{{ active_account.username }}{% else %}None{% endif %}
+    </div>
+    <div class="stat-sub" id="dashAccountStatus">
+      {% if active_account %}{{ active_account.status|replace('_', ' ')|title }}{% else %}Connect an account to begin{% endif %}
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Running Tasks</div>
+    <div class="stat-value text-success" id="dashRunning">0</div>
+    <div class="stat-sub">Active group workers</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Verified Sent</div>
+    <div class="stat-value text-info" id="dashSent">0</div>
+    <div class="stat-sub">Confirmed by Instagram API</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Failed Tasks</div>
+    <div class="stat-value text-danger" id="dashFailed">0</div>
+    <div class="stat-sub" id="dashErrorsSub">0 delivery errors</div>
+  </div>
+</section>
+
+<div class="grid-2">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Active & Recent Tasks</h2>
+        <p class="card-sub">Live status updated via WebSocket</p>
+      </div>
+      <div class="btn-row">
+        <a href="{{ url_for('pages.single_group') }}" class="btn btn-secondary btn-sm">Single Group</a>
+        <a href="{{ url_for('pages.multi_group') }}" class="btn btn-primary btn-sm">Multi Group</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Group</th>
+            <th>Mode</th>
+            <th>Sent</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="dashTasksBody">
+          <tr><td colspan="5" class="empty-cell">No tasks started yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Live Activity Feed</h2>
+        <p class="card-sub">Instant delivery, start/stop, and error events</p>
+      </div>
+      <a href="{{ url_for('pages.live_logs') }}" class="btn btn-ghost btn-sm">Full Console</a>
+    </div>
+    <div class="log-feed compact" id="dashLogFeed">
+      <div class="empty-cell">Waiting for live events…</div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

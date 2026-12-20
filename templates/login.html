@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In · {{ app_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="brand" style="justify-content:center; margin-bottom:20px;">
+      <div class="brand-mark">IG</div>
+      <div class="brand-text">
+        <div class="brand-name">{{ app_name }}</div>
+        <div class="brand-sub">Protected Access</div>
+      </div>
+    </div>
+    {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+    <form method="post" action="{{ url_for('login_page') }}" class="stack">
+      <div class="field">
+        <label for="password">Panel Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter panel password" />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+    </form>
+  </div>
+</body>
+</html>

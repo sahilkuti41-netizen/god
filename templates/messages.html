@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid-2-narrow">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2 id="tplFormTitle">Create Message Template</h2>
+        <p class="card-sub">Save reusable messages and default delays for Single & Multi Group tasks.</p>
+      </div>
+    </div>
+
+    <form id="tplForm" class="stack">
+      <input type="hidden" id="tplEditId" value="" />
+      <div class="field">
+        <label for="tplName">Template Name</label>
+        <input type="text" id="tplName" maxlength="80" placeholder="e.g. Weekly Reminder" required />
+      </div>
+      <div class="field">
+        <label for="tplContent">Message Content</label>
+        <textarea id="tplContent" rows="5" maxlength="1000" placeholder="Write your message template…" required></textarea>
+        <small class="hint"><span id="tplCharCount">0</span> / 1000 characters</small>
+      </div>
+      <div class="field">
+        <label for="tplInterval">Default Delay (seconds)</label>
+        <input type="number" id="tplInterval" min="30" max="86400" value="60" required />
+      </div>
+      <div id="tplAlert" class="alert hidden"></div>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary" id="tplSaveBtn">Save Template</button>
+        <button type="button" class="btn btn-ghost hidden" id="tplCancelBtn">Cancel Edit</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Saved Templates</h2>
+        <p class="card-sub">Click Edit to update or use directly from group pages.</p>
+      </div>
+    </div>
+    <div id="tplList" class="stack-sm">
+      <div class="empty-cell">Loading templates…</div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/messages.js') }}"></script>
+{% endblock %}

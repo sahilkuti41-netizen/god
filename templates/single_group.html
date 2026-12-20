@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid-2-narrow">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Select Group</h2>
+        <p class="card-sub">Fetch conversations using the active account's Mobile API session.</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="sgFetchBtn">Fetch Groups</button>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="sgAccountSelect">Account</label>
+        <select id="sgAccountSelect"></select>
+      </div>
+      <label class="checkbox-row" style="align-self:flex-end; margin-bottom:10px;">
+        <input type="checkbox" id="sgIncludeAll" />
+        <span>Include direct 1-to-1 chats</span>
+      </label>
+    </div>
+
+    <div id="sgFetchAlert" class="alert hidden"></div>
+
+    <div class="group-picker" id="sgGroupList">
+      <div class="empty-cell">Click <strong>Fetch Groups</strong> to load Instagram group conversations.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Single Group Task</h2>
+        <p class="card-sub">Configure message delivery, interval, and start/stop controls.</p>
+      </div>
+      <span class="pill pill-muted" id="sgTaskStatusPill">Idle</span>
+    </div>
+
+    <form id="sgTaskForm" class="stack">
+      <div class="selected-banner" id="sgSelectedBanner">
+        <div>
+          <div class="label">Selected Group</div>
+          <div class="value" id="sgSelectedName">No group selected</div>
+          <div class="mono muted" id="sgSelectedId">ID: —</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="sgMessage">Message</label>
+          <select id="sgTemplateSelect" class="inline-select">
+            <option value="">Load template…</option>
+          </select>
+        </div>
+        <textarea id="sgMessage" rows="4" maxlength="1000" placeholder="Write the message to send to this group…" required></textarea>
+        <small class="hint"><span id="sgCharCount">0</span> / 1000 characters</small>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="sgInterval">Msg Delay (seconds)</label>
+          <input type="number" id="sgInterval" min="30" max="86400" value="60" required />
+          <small class="hint" id="sgMinIntervalHint">Minimum enforced to respect limits</small>
+        </div>
+        <div class="field">
+          <label for="sgMaxMessages">Max Messages</label>
+          <input type="number" id="sgMaxMessages" min="0" value="0" disabled />
+          <label class="checkbox-row compact-check" style="margin-top:4px;">
+            <input type="checkbox" id="sgUnlimited" checked />
+            <span>Unlimited (run until stopped)</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="sgTaskAlert" class="alert hidden"></div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary" id="sgStartBtn">Start Task</button>
+        <button type="button" class="btn btn-danger" id="sgStopBtn" disabled>Stop Task</button>
+        <button type="button" class="btn btn-secondary" id="sgSaveConfigBtn">Save Config</button>
+      </div>
+    </form>
+
+    <div class="mini-metrics">
+      <div><span>Sent (verified)</span><strong id="sgSentCount">0</strong></div>
+      <div><span>Errors</span><strong id="sgErrorCount">0</strong></div>
+      <div><span>Last Msg ID</span><strong class="mono" id="sgLastMsgId">—</strong></div>
+    </div>
+  </section>
+</div>
+
+<section class="card" style="margin-top:18px;">
+  <div class="card-header">
+    <div>
+      <h2>Live Logs Console</h2>
+      <p class="card-sub">Instant delivery confirmations, start/stop events, and errors via WebSocket.</p>
+    </div>
+    <div class="btn-row">
+      <a href="{{ url_for('pages.live_logs') }}" class="btn btn-ghost btn-sm">Full Console</a>
+      <button type="button" class="btn btn-danger btn-sm" id="sgClearLogsBtn">Clear</button>
+    </div>
+  </div>
+  <div class="log-feed compact" id="sgLogConsole" style="height:240px;">
+    <div class="empty-cell">Waiting for live events…</div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/single_group.js') }}"></script>
+{% endblock %}

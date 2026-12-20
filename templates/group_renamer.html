@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid-2-narrow">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Select Group</h2>
+        <p class="card-sub">Fetch Instagram group conversations to rename.</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="grFetchBtn">Fetch Groups</button>
+    </div>
+
+    <div class="field">
+      <label for="grAccountSelect">Account</label>
+      <select id="grAccountSelect"></select>
+    </div>
+
+    <div id="grFetchAlert" class="alert hidden" style="margin-top:12px;"></div>
+
+    <div class="group-picker" id="grGroupList">
+      <div class="empty-cell">Click <strong>Fetch Groups</strong> to load Instagram groups.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Group Name Changer</h2>
+        <p class="card-sub">Rename once immediately or rotate names continuously with rename delay.</p>
+      </div>
+      <span class="pill pill-muted" id="grStatusPill">Idle</span>
+    </div>
+
+    <div class="selected-banner" style="margin-bottom:14px;">
+      <div class="label">Selected Group</div>
+      <div class="value" id="grSelectedName">No group selected</div>
+      <div class="mono muted" id="grSelectedId">ID: —</div>
+    </div>
+
+    <form id="grTaskForm" class="stack">
+      <div class="field">
+        <label for="grTitlesInput">Group Name(s) (one per line for rotation)</label>
+        <textarea id="grTitlesInput" rows="4" placeholder="Enter new group name(s)…&#10;Example Name 1&#10;Example Name 2" required></textarea>
+        <small class="hint">Uses Instagram Mobile API <code>update_title</code>. First line is also used by "Rename Now".</small>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="grRenameDelay">Rename Delay (seconds)</label>
+          <input type="number" id="grRenameDelay" min="30" max="86400" value="60" required />
+          <small class="hint" id="grMinDelayHint">Minimum delay enforced for safety</small>
+        </div>
+        <div class="field">
+          <label for="grMaxRenames">Max Renames</label>
+          <input type="number" id="grMaxRenames" min="0" value="0" disabled />
+          <label class="checkbox-row compact-check" style="margin-top:4px;">
+            <input type="checkbox" id="grUnlimited" checked />
+            <span>Unlimited (run until stopped)</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="grTaskAlert" class="alert hidden"></div>
+
+      <div class="btn-row wrap">
+        <button type="submit" class="btn btn-primary" id="grStartBtn">Start Name Changer</button>
+        <button type="button" class="btn btn-danger" id="grStopBtn" disabled>Stop Task</button>
+        <button type="button" class="btn btn-secondary" id="grRenameNowBtn">Rename Now (Once)</button>
+      </div>
+    </form>
+
+    <div class="mini-metrics">
+      <div><span>Renames (verified)</span><strong id="grRenameCount">0</strong></div>
+      <div><span>Errors</span><strong id="grErrorCount">0</strong></div>
+      <div><span>Current Title</span><strong id="grCurrentTitle">—</strong></div>
+    </div>
+  </section>
+</div>
+
+<section class="card" style="margin-top:18px;">
+  <div class="card-header">
+    <div>
+      <h2>Live Logs Console</h2>
+      <p class="card-sub">Real-time WebSocket stream for renames, messages, errors, and start/stop events.</p>
+    </div>
+    <div class="btn-row">
+      <a href="{{ url_for('pages.live_logs') }}" class="btn btn-ghost btn-sm">Full Console</a>
+      <button type="button" class="btn btn-danger btn-sm" id="grClearLogsBtn">Clear</button>
+    </div>
+  </div>
+  <div class="log-feed compact" id="grLogConsole" style="height:260px;">
+    <div class="empty-cell">Waiting for live events…</div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/group_renamer.js') }}"></script>
+{% endblock %}

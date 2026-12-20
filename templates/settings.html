@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid-2-narrow">
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Safety & Default Settings</h2>
+        <p class="card-sub">Configure safe pacing defaults. Tasks always stop immediately on Instagram restrictions.</p>
+      </div>
+    </div>
+
+    <form id="settingsForm" class="stack">
+      <div class="form-row">
+        <div class="field">
+          <label for="setMinInterval">Min Msg Delay (seconds)</label>
+          <input type="number" id="setMinInterval" min="10" max="86400" required />
+          <small class="hint" id="hardMinHint">Enforced server floor</small>
+        </div>
+        <div class="field">
+          <label for="setDefInterval">Default Msg Delay (seconds)</label>
+          <input type="number" id="setDefInterval" min="10" max="86400" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="setMinRenameDelay">Min Rename Delay (seconds)</label>
+          <input type="number" id="setMinRenameDelay" min="10" max="86400" required />
+          <small class="hint" id="hardMinRenameHint">Enforced rename floor</small>
+        </div>
+        <div class="field">
+          <label for="setDefRenameDelay">Default Rename Delay (seconds)</label>
+          <input type="number" id="setDefRenameDelay" min="10" max="86400" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label for="setMaxMessages">Max Messages per Task (0 = Unlimited)</label>
+          <input type="number" id="setMaxMessages" min="0" required />
+          <small class="hint">Use 0 to run until manually stopped</small>
+        </div>
+        <div class="field">
+          <label for="setFetchLimit">Groups Fetch Limit</label>
+          <input type="number" id="setFetchLimit" min="10" max="100" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="setDefaultMsg">Default Message Text (optional)</label>
+        <textarea id="setDefaultMsg" rows="3" maxlength="1000" placeholder="Pre-fills group editors when empty"></textarea>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="setIncludeAll" />
+        <span>Include direct 1-to-1 chats by default when fetching groups</span>
+      </label>
+
+      <div id="settingsAlert" class="alert hidden"></div>
+      <button type="submit" class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div>
+        <h2>Environment & Deployment Status</h2>
+        <p class="card-sub">Read-only diagnostics (no secrets exposed).</p>
+      </div>
+    </div>
+
+    <dl class="meta-list" id="envInfoList">
+      <div><dt>Environment</dt><dd id="envMode">—</dd></div>
+      <div><dt>Panel Password Protection</dt><dd id="envPassword">—</dd></div>
+      <div><dt>ENCRYPTION_KEY Env Var</dt><dd id="envEncKey">—</dd></div>
+      <div><dt>Storage Directory</dt><dd class="mono" id="envDataDir">—</dd></div>
+      <div><dt>Hard Min Interval</dt><dd id="envHardMin">—</dd></div>
+      <div><dt>Hard Max Messages</dt><dd id="envHardMax">—</dd></div>
+    </dl>
+
+    <div class="info-box" style="margin-top: 16px;">
+      <strong>Security Note</strong>
+      <p>
+        On Render, always define <code>SECRET_KEY</code>, <code>ENCRYPTION_KEY</code>, and <code>PANEL_PASSWORD</code>
+        in the Render dashboard environment variables, and mount a persistent disk at <code>DATA_DIR</code> so encrypted
+        account sessions persist across restarts.
+      </p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+{% endblock %}
